@@ -1,0 +1,198 @@
+{
+  "3210_Compumax computer sas": {
+    "fecha": "2026-03-25T22:15:44.147Z",
+    "valor": 17400000,
+    "cliente": "Compumax computer sas"
+  },
+  "3224_COLBEEF S.A.S.": {
+    "fecha": "2026-03-25T22:15:44.147Z",
+    "valor": 40000000,
+    "cliente": "COLBEEF S.A.S."
+  },
+  "3252-Asopagos SA": {
+    "legacy": true
+  },
+  "3252_Asopagos": {
+    "fecha": "2026-03-31T22:00:06.339Z",
+    "valor": 20000000,
+    "cliente": "Asopagos",
+    "tipo": "Interna"
+  },
+  "3252_Asopagos SA": {
+    "legacy": true
+  },
+  "3257_Arenas Ochoa abogados sas": {
+    "fecha": "2026-03-25T22:15:44.147Z",
+    "valor": 5000000,
+    "cliente": "Arenas Ochoa abogados sas"
+  },
+  "3443_Arenas Ochoa abogados sas": {
+    "fecha": "2026-03-25T22:15:44.147Z",
+    "valor": 5000000,
+    "cliente": "Arenas Ochoa abogados sas"
+  },
+  "3455_NADYA MILENA RANGEL RADA": {
+    "fecha": "2026-03-25T22:15:44.147Z",
+    "valor": 34400000,
+    "cliente": "NADYA MILENA RANGEL RADA"
+  },
+  "3456_Palmera Jr.": {
+    "fecha": "2026-03-25T22:15:44.147Z",
+    "valor": 3450000,
+    "cliente": "Palmera Jr."
+  },
+  "3457-Asopagos SA": {
+    "legacy": true
+  },
+  "3457_Asopagos SA": {
+    "legacy": true
+  },
+  "3460-AVICOLA EL MADROÑO S.A": {
+    "legacy": true
+  },
+  "3460_AVICOLA EL MADROÑO S.A": {
+    "legacy": true
+  },
+  "3504-Compumax computer sas": {
+    "legacy": true
+  },
+  "3504_Compumax computer sas": {
+    "legacy": true
+  },
+  "3505-Asopagos SA": {
+    "legacy": true
+  },
+  "3505_Asopagos SA": {
+    "legacy": true
+  },
+  "3544-Denario App sas": {
+    "legacy": true
+  },
+  "3544_Denario App sas": {
+    "legacy": true
+  },
+  "3545_Arenas Ochoa abogados sas": {
+    "fecha": "2026-03-25T22:15:44.147Z",
+    "valor": 5000000,
+    "cliente": "Arenas Ochoa abogados sas"
+  },
+  "3666_Palmera Jr.": {
+    "fecha": "2026-03-25T22:15:44.147Z",
+    "valor": 8000000,
+    "cliente": "Palmera Jr."
+  },
+  "3667-AVICOLA EL MADROÑO S.A": {
+    "legacy": true
+  },
+  "3667_AVICOLA EL MADROÑO S.A": {
+    "legacy": true
+  },
+  "3668-COMERTEX SAS": {
+    "legacy": true
+  },
+  "3668_COMERTEX SAS": {
+    "legacy": true
+  },
+  "3675_Asopagos SA": {
+    "fecha": "2026-03-31T22:00:06.339Z",
+    "valor": 20000000,
+    "cliente": "Asopagos SA",
+    "tipo": "Excel"
+  },
+  "3699_C.I. MANUFACTURAS Y PROCESOS INDUSTRIALES LIMITADA": {
+    "fecha": "2026-04-24T16:00:04.830Z",
+    "valor": 10608000,
+    "cliente": "C.I. MANUFACTURAS Y PROCESOS INDUSTRIALES LIMITADA",
+    "tipo": "Excel"
+  },
+  "3700_AVICOLA EL MADROÑO S.A": {
+    "fecha": "2026-04-10T22:00:06.750Z",
+    "valor": 450000,
+    "cliente": "AVICOLA EL MADROÑO S.A",
+    "tipo": "Excel"
+  },
+  "3701_Arenas Ochoa abogados sas": {
+    "fecha": "2026-04-10T22:00:06.750Z",
+    "valor": 5000000,
+    "cliente": "Arenas Ochoa abogados sas",
+    "tipo": "Excel"
+  },
+  "3835_Denario App sas": {
+    "fecha": "2026-04-20T22:00:02.159Z",
+    "valor": 1100000,
+    "cliente": "Denario App sas",
+    "tipo": "Excel"
+  },
+  "3843_Palmera Jr.": {
+    "fecha": "2026-04-27T16:00:06.547Z",
+    "valor": 5920000,
+    "cliente": "Palmera Jr.",
+    "tipo": "Excel"
+  },
+  "3844_COMERTEX SAS": {
+    "fecha": "2026-06-02T13:18:12.571Z",
+    "valor": 650000,
+    "cliente": "COMERTEX SAS",
+    "tipo": "Excel"
+  },
+  "3849_Asopagos SA": {
+    "fecha": "2026-04-30T16:00:05.259Z",
+    "valor": 20000000,
+    "cliente": "Asopagos SA",
+    "tipo": "Excel"
+  },
+  "4211_Arenas Ochoa abogados sas": {
+    "fecha": "2026-05-11T22:00:21.433Z",
+    "valor": 5000000,
+    "cliente": "Arenas Ochoa abogados sas",
+    "tipo": "Excel"
+  },
+  "4212_AVICOLA EL MADROÑO S.A": {
+    "fecha": "2026-05-11T22:00:21.433Z",
+    "valor": 450000,
+    "cliente": "AVICOLA EL MADROÑO S.A",
+    "tipo": "Excel"
+  },
+  "4213_COMERTEX SAS": {
+    "fecha": "2026-06-02T13:18:12.571Z",
+    "valor": 650000,
+    "cliente": "COMERTEX SAS",
+    "tipo": "Excel"
+  },
+  "4330_IVAN Y JAIRO LOPEZ S A S": {
+    "fecha": "2026-06-02T13:29:04.385Z",
+    "valor": 4500000,
+    "cliente": "IVAN Y JAIRO LOPEZ S A S",
+    "tipo": "Excel"
+  },
+  "4419_Denario App sas": {
+    "fecha": "2026-05-20T22:00:06.947Z",
+    "valor": 1100000,
+    "cliente": "Denario App sas",
+    "tipo": "Excel"
+  },
+  "4550_Asopagos SA": {
+    "fecha": "2026-06-01T16:00:09.997Z",
+    "valor": 20000000,
+    "cliente": "Asopagos SA",
+    "tipo": "Excel"
+  },
+  "4551_COLBEEF S.A.S.": {
+    "fecha": "2026-06-01T16:00:09.997Z",
+    "valor": 20000000,
+    "cliente": "COLBEEF S.A.S.",
+    "tipo": "Excel"
+  },
+  "4552_Compumax computer sas": {
+    "fecha": "2026-06-02T13:18:12.571Z",
+    "valor": 34800000,
+    "cliente": "Compumax computer sas",
+    "tipo": "Excel"
+  },
+  "4595_CARNES CASABLANCA S.A.S": {
+    "fecha": "2026-06-02T13:29:04.385Z",
+    "valor": 14000000,
+    "cliente": "CARNES CASABLANCA S.A.S",
+    "tipo": "Excel"
+  }
+}

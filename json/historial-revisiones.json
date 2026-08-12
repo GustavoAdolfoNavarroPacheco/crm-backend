@@ -1,0 +1,233 @@
+[
+  {
+    "timestamp": "3/6/2026, 7:56:45 a. m.",
+    "duration": "6s",
+    "facturas": {
+      "total": 1,
+      "success": 0,
+      "skipped": 5,
+      "errors": 0,
+      "details": [
+        "SKIPPED: C.I. MANUFACTURAS Y PROCESOS INDUSTRIALES LIMITADA - Factura 4418 ($14198400) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos - Factura 2906 ($18750000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos - Factura 2594 ($17000000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos SA - Factura 3457 ($17000000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos SA - Factura 3505 ($20000000) - No matching projection found (Individual or Sum)"
+      ]
+    },
+    "recaudos": {
+      "total": 0,
+      "success": 0,
+      "skipped": 0,
+      "errors": 0,
+      "details": []
+    }
+  },
+  {
+    "timestamp": "3/6/2026, 10:05:30 a. m.",
+    "duration": "17s",
+    "facturas": {
+      "total": 1,
+      "success": 0,
+      "skipped": 5,
+      "errors": 0,
+      "details": [
+        "SKIPPED: C.I. MANUFACTURAS Y PROCESOS INDUSTRIALES LIMITADA - Factura 4418 ($14198400) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos - Factura 2906 ($18750000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos - Factura 2594 ($17000000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos SA - Factura 3457 ($17000000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos SA - Factura 3505 ($20000000) - No matching projection found (Individual or Sum)"
+      ]
+    },
+    "recaudos": {
+      "total": 0,
+      "success": 0,
+      "skipped": 0,
+      "errors": 0,
+      "details": []
+    }
+  },
+  {
+    "facturas": {
+      "success": 0,
+      "errors": 0,
+      "skipped": 5,
+      "total": 1,
+      "details": [
+        "SKIPPED: C.I. MANUFACTURAS Y PROCESOS INDUSTRIALES LIMITADA - Factura 4418 ($14198400) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos - Factura 2906 ($18750000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos - Factura 2594 ($17000000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos SA - Factura 3457 ($17000000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos SA - Factura 3505 ($20000000) - No matching projection found (Individual or Sum)"
+      ]
+    },
+    "duration": "17s",
+    "timestamp": "2/6/2026, 11:05:12 p. m.",
+    "recaudos": {
+      "errors": 0,
+      "skipped": 0,
+      "success": 0,
+      "details": [],
+      "total": 0
+    }
+  },
+  {
+    "timestamp": "2/6/2026, 5:00:02 p. m.",
+    "duration": "4s",
+    "facturas": {
+      "total": 1,
+      "success": 0,
+      "skipped": 5,
+      "errors": 0,
+      "details": [
+        "SKIPPED: C.I. MANUFACTURAS Y PROCESOS INDUSTRIALES LIMITADA - Factura 4418 ($14198400) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos - Factura 2906 ($18750000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos - Factura 2594 ($17000000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos SA - Factura 3457 ($17000000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos SA - Factura 3505 ($20000000) - No matching projection found (Individual or Sum)"
+      ]
+    },
+    "recaudos": {
+      "total": 0,
+      "success": 0,
+      "skipped": 0,
+      "errors": 0,
+      "details": []
+    }
+  },
+  {
+    "timestamp": "2/6/2026, 5:00:00 p. m.",
+    "duration": "5s",
+    "facturas": {
+      "total": 1,
+      "success": 0,
+      "skipped": 5,
+      "errors": 0,
+      "details": [
+        "SKIPPED: C.I. MANUFACTURAS Y PROCESOS INDUSTRIALES LIMITADA - Factura 4418 ($14198400) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos - Factura 2906 ($18750000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos - Factura 2594 ($17000000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos SA - Factura 3457 ($17000000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos SA - Factura 3505 ($20000000) - No matching projection found (Individual or Sum)"
+      ]
+    },
+    "recaudos": {
+      "total": 0,
+      "success": 0,
+      "skipped": 0,
+      "errors": 0,
+      "details": []
+    }
+  },
+  {
+    "timestamp": "2/6/2026, 4:05:10 p. m.",
+    "recaudos": {
+      "skipped": 0,
+      "errors": 0,
+      "success": 0,
+      "details": [],
+      "total": 0
+    },
+    "facturas": {
+      "skipped": 5,
+      "details": [
+        "SKIPPED: C.I. MANUFACTURAS Y PROCESOS INDUSTRIALES LIMITADA - Factura 4418 ($14198400) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos - Factura 2906 ($18750000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos - Factura 2594 ($17000000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos SA - Factura 3457 ($17000000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos SA - Factura 3505 ($20000000) - No matching projection found (Individual or Sum)"
+      ],
+      "total": 1,
+      "errors": 0,
+      "success": 0
+    },
+    "duration": "17s"
+  },
+  {
+    "timestamp": "2/6/2026, 11:00:02 a. m.",
+    "duration": "4s",
+    "facturas": {
+      "total": 1,
+      "success": 0,
+      "skipped": 5,
+      "errors": 0,
+      "details": [
+        "SKIPPED: C.I. MANUFACTURAS Y PROCESOS INDUSTRIALES LIMITADA - Factura 4418 ($14198400) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos - Factura 2906 ($18750000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos - Factura 2594 ($17000000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos SA - Factura 3457 ($17000000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos SA - Factura 3505 ($20000000) - No matching projection found (Individual or Sum)"
+      ]
+    },
+    "recaudos": {
+      "total": 0,
+      "success": 0,
+      "skipped": 0,
+      "errors": 0,
+      "details": []
+    }
+  },
+  {
+    "recaudos": {
+      "success": 14,
+      "details": [
+        "SUCCESS RECAUDO: Saved to local GLOBAL module",
+        "SUCCESS RECAUDO: Saved to local GLOBAL module",
+        "SUCCESS RECAUDO: Saved to local GLOBAL module",
+        "SUCCESS RECAUDO: Saved to local GLOBAL module",
+        "SUCCESS RECAUDO: Saved to local GLOBAL module",
+        "SUCCESS RECAUDO: Saved to local GLOBAL module",
+        "SUCCESS RECAUDO: Saved to local GLOBAL module",
+        "SUCCESS RECAUDO: Saved to local GLOBAL module",
+        "SUCCESS RECAUDO: Saved to local GLOBAL module",
+        "SUCCESS RECAUDO: Saved to local GLOBAL module",
+        "SUCCESS RECAUDO: Saved to local GLOBAL module",
+        "SUCCESS RECAUDO: Saved to local GLOBAL module",
+        "SUCCESS RECAUDO: Saved to local GLOBAL module",
+        "SUCCESS RECAUDO: Saved to local GLOBAL module"
+      ],
+      "total": 14,
+      "skipped": 0,
+      "errors": 0
+    },
+    "facturas": {
+      "skipped": 5,
+      "errors": 0,
+      "success": 0,
+      "total": 1,
+      "details": [
+        "SKIPPED: C.I. MANUFACTURAS Y PROCESOS INDUSTRIALES LIMITADA - Factura 4418 ($14198400) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos - Factura 2906 ($18750000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos - Factura 2594 ($17000000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos SA - Factura 3457 ($17000000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos SA - Factura 3505 ($20000000) - No matching projection found (Individual or Sum)"
+      ]
+    },
+    "timestamp": "2/6/2026, 3:50:49 p. m.",
+    "duration": "28s"
+  },
+  {
+    "timestamp": "2/6/2026, 8:46:52 a. m.",
+    "duration": "5s",
+    "facturas": {
+      "total": 1,
+      "success": 0,
+      "skipped": 5,
+      "errors": 0,
+      "details": [
+        "SKIPPED: C.I. MANUFACTURAS Y PROCESOS INDUSTRIALES LIMITADA - Factura 4418 ($14198400) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos - Factura 2906 ($18750000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos - Factura 2594 ($17000000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos SA - Factura 3457 ($17000000) - No matching projection found (Individual or Sum)",
+        "SKIPPED: Asopagos SA - Factura 3505 ($20000000) - No matching projection found (Individual or Sum)"
+      ]
+    },
+    "recaudos": {
+      "total": 0,
+      "success": 0,
+      "skipped": 0,
+      "errors": 0,
+      "details": []
+    }
+  }
+]
