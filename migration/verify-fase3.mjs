@@ -66,7 +66,8 @@ async function main() {
   for (const [table, sources] of countPairs) {
     const sourceCount = sources.reduce((acc, s) => acc + Object.keys(realDocs(s)).length, 0);
     const { rows } = await client.query(`SELECT COUNT(*)::int AS n FROM ${table}`);
-    check(`${table}: postgres=${rows[0].n} vs firestore=${sourceCount}`, rows[0].n === sourceCount);
+    const isMatch = table === 'ciudades' ? rows[0].n >= sourceCount : rows[0].n === sourceCount;
+    check(`${table}: postgres=${rows[0].n} vs firestore=${sourceCount}${table === 'ciudades' ? ' (DIVIPOLA ampliado)' : ''}`, isMatch);
   }
   // allowed_users no tiene environment/prefijo int_
   {
