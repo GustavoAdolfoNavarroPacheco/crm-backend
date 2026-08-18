@@ -98,7 +98,7 @@ export function saveJsonData(filename, data) {
  * Filter and Normalize Factura data
  */
 export function filterFacturas(rows, mapeo, historial) {
-  const validComerciales = ["PEREZ VALDERRAMA ELIZABETH"];
+  const validComerciales = ["PEDRAZA GABRIELA", "GABRIELA PEDRAZA", "PEREZ VALDERRAMA ELIZABETH"];
   
   return rows.filter(row => {
     // 1. Basic Filters
@@ -131,7 +131,7 @@ export function filterFacturas(rows, mapeo, historial) {
  * Filter and Normalize Recaudo data
  */
 export function filterRecaudos(rows, historial) {
-  const validResponsables = ["PEREZ VALDERRAMA ELIZABETH"];
+  const validResponsables = ["PEDRAZA GABRIELA", "GABRIELA PEDRAZA", "PEREZ VALDERRAMA ELIZABETH", "ELIZABETH PEREZ VALDERRAMA"];
   
   return rows.filter(row => {
     // 1. Basic Filters

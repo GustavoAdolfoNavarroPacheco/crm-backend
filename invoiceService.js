@@ -236,7 +236,7 @@ async function saveFacturasToProject(project, fs, total, year, month, clientName
           mes: month,
           año: year,
           // Re-ensure fields for UI
-          comercial: "PEREZ VALDERRAMA ELIZABETH",
+          comercial: "PEDRAZA GABRIELA",
           linea: "FULL SERVICE",
           descripcion: `Actualizado por Bot: ${project.nombre}`,
           cantidad: 1,
@@ -257,7 +257,7 @@ async function saveFacturasToProject(project, fs, total, year, month, clientName
           empresaId: empresaId,
           mes: month,
           año: year,
-          comercial: "PEREZ VALDERRAMA ELIZABETH",
+          comercial: "PEDRAZA GABRIELA",
           linea: "FULL SERVICE",
           descripcion: `Sincronizado por Bot: ${project.nombre}`,
           cantidad: 1,

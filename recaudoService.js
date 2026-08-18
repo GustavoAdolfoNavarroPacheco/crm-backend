@@ -62,7 +62,7 @@ export async function processRecaudos(recaudos) {
         fecha: fechaPago,
         empresaNombre: clientName || projectData?.empresaNombre || facturaData?.empresaNombre || 'Desconocido',
         nit: facturaData?.nit || '',
-        comercial: projectData?.comercial || 'ELIZABETH PEREZ VALDERRAMA',
+        comercial: projectData?.comercial || 'PEDRAZA GABRIELA',
         linea: projectData?.linea || 'Full Service',
         metodoPago: 'Bot',
         comentario: projectData ? `Proyecto: ${projectData.nombre}` : (facturaData ? 'Vinculado a factura, sin proyecto' : 'Recaudo sin identificar'),
