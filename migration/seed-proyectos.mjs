@@ -8,8 +8,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 dotenv.config({ path: join(__dirname, '.env') });
 
-const BACKUP_DUMP_DIR = join(__dirname, '..', 'backups', 'firestore_20260812_143058', 'dump');
+const DUMP_NAME = process.env.DUMP_NAME || 'firestore_20260812_143058';
+const BACKUP_DUMP_DIR = join(__dirname, '..', 'backups', DUMP_NAME, 'dump');
 const SCHEMA_FILE = join(__dirname, 'sql', '004_proyectos.sql');
+const DRIFT_SCHEMA_FILE = join(__dirname, 'sql', '006b_ampliaciones_drift_proyectos.sql');
 const SENTINEL_ID = 'PROJECT_TOTALS_OVERRIDE';
 
 function loadCollection(name) {
@@ -138,9 +140,27 @@ async function insertEntregas(client, proyectoId, doc) {
   return n;
 }
 
+function normalizeForCompare(obj) {
+  if (Array.isArray(obj)) return obj.map(normalizeForCompare);
+  if (obj && typeof obj === 'object') {
+    return Object.fromEntries(Object.entries(obj).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, normalizeForCompare(v)]));
+  }
+  return obj;
+}
+
 async function seedProyectos(client) {
-  const local = Object.entries(loadCollection('proyectos')).map(([id, doc]) => ({ id, doc, environment: 'local' }));
-  const intl = Object.entries(loadCollection('int_proyectos')).map(([id, doc]) => ({ id, doc, environment: 'international' }));
+  const localData = loadCollection('proyectos');
+  const local = Object.entries(localData).map(([id, doc]) => ({ id, doc, environment: 'local' }));
+  const intl = Object.entries(loadCollection('int_proyectos')).map(([id, doc]) => {
+    // Colisión de id entre proyectos/int_proyectos: normalmente son el mismo registro compartido
+    // (mismo contenido, ver módulo de catálogos/empresas), PERO en proyectos se encontraron 3 casos
+    // donde son proyectos REALES DISTINTOS que por azar comparten id de documento de Firestore. Si el
+    // contenido difiere, se desambigua con sufijo "__intl" para que ninguno sobrescriba al otro.
+    if (id !== SENTINEL_ID && id in localData && JSON.stringify(normalizeForCompare(doc)) !== JSON.stringify(normalizeForCompare(localData[id]))) {
+      return { id: `${id}__intl`, doc, environment: 'international' };
+    }
+    return { id, doc, environment: 'international' };
+  });
   const all = [...local, ...intl];
 
   const { rows: empresaRows } = await client.query('SELECT id FROM empresas');
@@ -176,10 +196,11 @@ async function seedProyectos(client) {
            propuesta_tipo, propuesta_pdf_archivo, propuesta_pdf_archivos, propuesta_archivos_comercial,
            propuesta_costo_aproximado, cierre_precio_final, cierre_contrato_pdf, cierre_porcentaje_facturacion,
            cierre_porcentajes_distribucion, fases_orden, fechas_fases, metadata_fases, cotizacion,
-           ultima_revision_bot, created_at
+           ultima_revision_bot, created_at, facturas_embebidas, recaudos_embebidos
          ) VALUES (
            $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,
-           $21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31,$32,$33,$34,$35,$36,$37,$38,$39,$40
+           $21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31,$32,$33,$34,$35,$36,$37,$38,$39,$40,
+           $41,$42
          )
          ON CONFLICT (id) DO UPDATE SET
            environment=EXCLUDED.environment, nombre=EXCLUDED.nombre, empresa_id=EXCLUDED.empresa_id,
@@ -201,7 +222,8 @@ async function seedProyectos(client) {
            cierre_porcentajes_distribucion=EXCLUDED.cierre_porcentajes_distribucion,
            fases_orden=EXCLUDED.fases_orden, fechas_fases=EXCLUDED.fechas_fases,
            metadata_fases=EXCLUDED.metadata_fases, cotizacion=EXCLUDED.cotizacion,
-           ultima_revision_bot=EXCLUDED.ultima_revision_bot, created_at=EXCLUDED.created_at`,
+           ultima_revision_bot=EXCLUDED.ultima_revision_bot, created_at=EXCLUDED.created_at,
+           facturas_embebidas=EXCLUDED.facturas_embebidas, recaudos_embebidos=EXCLUDED.recaudos_embebidos`,
         [
           id, environment, nn(doc.nombre), empresaId, nn(doc.clienteId), nn(doc.categoriaId),
           nn(doc.estado), nn(doc.estadoCotizacion), doc.etapaActual, doc.faseActual,
@@ -222,6 +244,8 @@ async function seedProyectos(client) {
           doc.metadataFases ? JSON.stringify(doc.metadataFases) : null,
           doc.cotizacion ? JSON.stringify(doc.cotizacion) : null,
           extractDate(doc.ultimaRevisionBot), createdAt,
+          Array.isArray(doc.facturas) && doc.facturas.length > 0 ? JSON.stringify(doc.facturas) : null,
+          Array.isArray(doc.recaudos) && doc.recaudos.length > 0 ? JSON.stringify(doc.recaudos) : null,
         ]
       );
     } catch (e) {
@@ -240,8 +264,10 @@ async function seedProyectos(client) {
   }
 
   const { rows: countRows } = await client.query(`SELECT COUNT(*)::int AS n FROM proyectos`);
+  // dedup por id de Postgres: proyectos verdaderamente compartidos entre local/int_ (mismo contenido,
+  // no colisión) usan el mismo id y colapsan a una sola fila — no es pérdida, ver normalizeForCompare arriba.
   return {
-    sourceCount: realProjects.length,
+    sourceCount: new Set(realProjects.map(p => p.id)).size,
     dbCount: countRows[0].n,
     skippedOrphan,
     nulledEmpresaId,
@@ -257,6 +283,8 @@ async function main() {
 
   console.log('Aplicando schema (004_proyectos.sql)...');
   await client.query(readFileSync(SCHEMA_FILE, 'utf8'));
+  console.log('Aplicando ampliaciones de drift (006_ampliaciones_drift.sql)...');
+  await client.query(readFileSync(DRIFT_SCHEMA_FILE, 'utf8'));
   console.log('Schema aplicado (incluye ALTER TABLE facturas para la FK diferida a proyectos).\n');
 
   console.log('Sembrando proyectos y tablas hijas...');

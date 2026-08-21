@@ -3,13 +3,18 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "export:full": "node export-firestore-full.mjs",
+    "reset:secundaria": "node reset-secundaria.mjs",
+    "reset:secundaria:apply": "node reset-secundaria.mjs --apply",
     "seed:catalogos": "node seed-catalogos.mjs",
     "seed:empresas-clientes": "node seed-empresas-clientes.mjs",
     "seed:facturas-recaudos": "node seed-facturas-recaudos.mjs",
     "seed:proyectos": "node seed-proyectos.mjs",
     "seed:resto": "node seed-metas-productos-comerciales-usuarios.mjs",
-    "seed:all": "npm run seed:catalogos && npm run seed:empresas-clientes && npm run seed:facturas-recaudos && npm run seed:proyectos && npm run seed:resto",
-    "verify:fase3": "node verify-fase3.mjs"
+    "seed:operativo": "node seed-operativo.mjs",
+    "seed:all": "npm run seed:catalogos && npm run seed:empresas-clientes && npm run seed:facturas-recaudos && npm run seed:proyectos && npm run seed:resto && npm run seed:operativo",
+    "verify:fase3": "node verify-fase3.mjs",
+    "verify:v2": "node verify-v2.mjs"
   },
   "dependencies": {
     "dotenv": "^16.4.5",

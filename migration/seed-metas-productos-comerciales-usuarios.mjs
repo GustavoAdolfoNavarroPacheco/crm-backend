@@ -8,7 +8,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 dotenv.config({ path: join(__dirname, '.env') });
 
-const BACKUP_DUMP_DIR = join(__dirname, '..', 'backups', 'firestore_20260812_143058', 'dump');
+const DUMP_NAME = process.env.DUMP_NAME || 'firestore_20260812_143058';
+const BACKUP_DUMP_DIR = join(__dirname, '..', 'backups', DUMP_NAME, 'dump');
 const SCHEMA_FILE = join(__dirname, 'sql', '005_metas_productos_comerciales_usuarios.sql');
 const SENTINEL_ID = 'PRODUCT_TOTALS_OVERRIDE';
 
@@ -131,7 +132,7 @@ async function seedAllowedUsers(client) {
        ON CONFLICT (id) DO UPDATE SET email=EXCLUDED.email, modify_local=EXCLUDED.modify_local,
          modify_international=EXCLUDED.modify_international, is_cotizador=EXCLUDED.is_cotizador,
          role=EXCLUDED.role, created_at=EXCLUDED.created_at`,
-      [id, doc.email ?? id, !!doc.modifyLocal, !!doc.modifyInternational, !!doc.isCotizador, nn(doc.Role), extractDate(doc.createdAt)]
+      [id, doc.email ?? id, !!doc.modifyLocal, !!doc.modifyInternational, !!doc.isCotizador, nn(doc.role ?? doc.Role), extractDate(doc.createdAt)]
     );
   }
   const { rows: c } = await client.query('SELECT COUNT(*)::int AS n FROM allowed_users');

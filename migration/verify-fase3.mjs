@@ -14,7 +14,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 dotenv.config({ path: join(__dirname, '.env') });
 
-const DUMP_DIR = join(__dirname, '..', 'backups', 'firestore_20260812_143058', 'dump');
+const DUMP_NAME = process.env.DUMP_NAME || 'firestore_20260812_143058';
+const DUMP_DIR = join(__dirname, '..', 'backups', DUMP_NAME, 'dump');
 const SENTINELS = new Set(['PROJECT_TOTALS_OVERRIDE', 'PRODUCT_TOTALS_OVERRIDE']);
 
 function load(name) {

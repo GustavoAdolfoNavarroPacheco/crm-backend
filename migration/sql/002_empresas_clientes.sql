@@ -21,7 +21,6 @@ CREATE TABLE IF NOT EXISTS empresas (
   facturacion_anual NUMERIC,
   porcentaje_tecnologia NUMERIC,
   cantidad_empleados INTEGER,
-  requerimiento_archivo TEXT,
   estado TEXT,                          -- flujo externo de registro ("Pendiente de revisión"), se mantiene
   contacto TEXT,                        -- legado, ver nota arriba
   rut_archivo TEXT,
