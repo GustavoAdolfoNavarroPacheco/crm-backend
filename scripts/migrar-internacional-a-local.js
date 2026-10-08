@@ -12,7 +12,6 @@
 // reescribir sector/ciudad); luego proyectos y clientes (usan el mapa de IDs de empresas para
 // reescribir empresaId/categoriaId).
 
-import admin from 'firebase-admin';
 import { db } from '../config.js';
 import { writeFileSync, mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';

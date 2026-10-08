@@ -1,5 +1,5 @@
 import { db } from './config.js';
-import admin from 'firebase-admin';
+import { FieldValue } from 'firebase-admin/firestore';
 
 function normalizeFirestoreInvoice(doc) {
   const data = doc.data();
@@ -222,7 +222,7 @@ async function saveFacturasToProject(project, fs, total, year, month, clientName
         proyectoId: project.id,
         mes: month,
         año: year,
-        actualizado: admin.firestore.FieldValue.serverTimestamp()
+        actualizado: FieldValue.serverTimestamp()
       });
     } else {
       // GLOBAL DUPLICATE CHECK
@@ -244,7 +244,7 @@ async function saveFacturasToProject(project, fs, total, year, month, clientName
           valorTotal: valor,
           empresaNombre: clientName,
           fecha: f['Fecha Factura'],
-          createdAt: admin.firestore.FieldValue.serverTimestamp() // Renew for sorting if needed
+          createdAt: FieldValue.serverTimestamp() // Renew for sorting if needed
         });
       } else {
         facturaRef = db.collection(`${prefix}facturas`).doc();
@@ -262,7 +262,7 @@ async function saveFacturasToProject(project, fs, total, year, month, clientName
           descripcion: `Sincronizado por Bot: ${project.nombre}`,
           cantidad: 1,
           precioUnitario: valor,
-          createdAt: admin.firestore.FieldValue.serverTimestamp()
+          createdAt: FieldValue.serverTimestamp()
         });
       }
     }
@@ -280,7 +280,7 @@ async function saveFacturasToProject(project, fs, total, year, month, clientName
 
   const updateData = {
     fasesOrden: updatedFases,
-    ultimaRevisionBot: admin.firestore.FieldValue.serverTimestamp()
+    ultimaRevisionBot: FieldValue.serverTimestamp()
   };
 
   if (facturaEntries.length > 0) {

@@ -1,7 +1,8 @@
-import admin from 'firebase-admin';
+import { FieldValue } from 'firebase-admin/firestore';
+import { getStorage } from 'firebase-admin/storage';
 import { db } from '../config.js';
 
-const bucket = admin.storage().bucket('dbfullservice-1b6ed.firebasestorage.app');
+const bucket = getStorage().bucket('dbfullservice-1b6ed.firebasestorage.app');
 
 async function cleanFirestoreAndStorage() {
   console.log('--- Limpiando Firestore y Storage ---');
@@ -29,7 +30,6 @@ async function cleanFirestoreAndStorage() {
 
   // 2. Firestore: delete field from all documents in relevant collections
   const collections = ['empresas', 'int_empresas', 'seguimiento_empresas', 'int_seguimiento_empresas'];
-  const FieldValue = admin.firestore.FieldValue;
 
   for (const col of collections) {
     const snap = await db.collection(col).get();

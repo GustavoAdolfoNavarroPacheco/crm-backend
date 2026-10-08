@@ -7,7 +7,7 @@
 //
 // No borra `seguimiento_empresas` / `int_seguimiento_empresas`: quedan como respaldo.
 
-import admin from 'firebase-admin';
+import { Timestamp } from 'firebase-admin/firestore';
 import { db } from '../config.js';
 import { writeFileSync, mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';
@@ -175,7 +175,7 @@ async function processPrefix(prefix) {
       facturacionAnual: d.facturacionAnual,
       porcentajeTecnologia: d.porcentajeTecnologia,
       requerimientoArchivo: d.requerimientoArchivo,
-      createdAt: d.createdAt || admin.firestore.Timestamp.now(),
+      createdAt: d.createdAt || Timestamp.now(),
     };
     for (const field of SEGUIMIENTO_ONLY_FIELDS) {
       if (d[field] !== undefined) newDoc[field] = d[field];

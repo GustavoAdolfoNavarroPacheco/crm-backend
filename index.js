@@ -3,7 +3,7 @@ import { pathToFileURL } from 'url';
 import { readExcel, loadJsonData, saveJsonData, filterFacturas, filterRecaudos } from './utils.js';
 import { processFacturas, fetchUnassignedInternalInvoices } from './invoiceService.js';
 import { processRecaudos } from './recaudoService.js';
-import admin from 'firebase-admin';
+import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { db } from './config.js';
 
 // --- Protección contra ejecuciones concurrentes de runBot() ---
@@ -30,8 +30,8 @@ async function adquirirLock() {
       if (expiraEn > ahora) return false; // otra ejecución tiene el lock activo
     }
     tx.set(lockRef, {
-      expiresAt: admin.firestore.Timestamp.fromMillis(ahora + LOCK_TTL_MS),
-      adquiridoEn: admin.firestore.FieldValue.serverTimestamp(),
+      expiresAt: Timestamp.fromMillis(ahora + LOCK_TTL_MS),
+      adquiridoEn: FieldValue.serverTimestamp(),
       pid: process.pid,
     });
     return true;
@@ -195,7 +195,7 @@ async function saveRevisionToFirestore(db, report) {
     const docRef = db.collection('bot_revisiones').doc();
     await docRef.set({
       ...report,
-      createdAt: admin.firestore.FieldValue.serverTimestamp()
+      createdAt: FieldValue.serverTimestamp()
     });
     console.log(`📡 Reporte de ejecución guardado en Firestore (bot_revisiones).`);
   } catch (error) {
@@ -232,7 +232,7 @@ async function fetchRevisionsFromFirestore(db, cacheFilename) {
           }
           batch.set(docRef, {
             ...report,
-            createdAt: admin.firestore.Timestamp.fromDate(parsedDate)
+            createdAt: Timestamp.fromDate(parsedDate)
           });
         });
         await batch.commit();

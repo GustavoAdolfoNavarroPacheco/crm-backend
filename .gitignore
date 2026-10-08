@@ -13,3 +13,9 @@ json/credenciales.json
 
 # Respaldos de base de datos (datos reales de clientes/facturación, nunca a git)
 backups/
+
+# Cachés del bot con nombres de clientes y valores facturados (datos reales: nunca a git).
+# Si ya estaban versionados hay que sacarlos del índice una vez (ver el informe de auditoría, M8):
+#   git rm --cached crm/backend/json/historial-enviadas.json crm/backend/json/historial-recaudos.json crm/backend/json/historial-revisiones.json crm/backend/json/mapeo-empresas.json
+json/historial-*.json
+json/mapeo-empresas.json

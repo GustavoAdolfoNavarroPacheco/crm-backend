@@ -1,5 +1,5 @@
 import { db } from './config.js';
-import admin from 'firebase-admin';
+import { FieldValue } from 'firebase-admin/firestore';
 
 /**
  * Process Recaudos: Find matching project by invoice number and link record.
@@ -66,7 +66,7 @@ export async function processRecaudos(recaudos) {
         linea: projectData?.linea || 'Full Service',
         metodoPago: 'Bot',
         comentario: projectData ? `Proyecto: ${projectData.nombre}` : (facturaData ? 'Vinculado a factura, sin proyecto' : 'Recaudo sin identificar'),
-        createdAt: admin.firestore.FieldValue.serverTimestamp()
+        createdAt: FieldValue.serverTimestamp()
       };
 
       // Save to the corresponding collection based on where the factura was found
